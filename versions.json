@@ -1,8 +1,6 @@
 {
   "mirrors": {
-    "github": "2gn/artcraft-nix",
-    "gitlab": "2gn/artcraft-nix",
-    "gitlabSources": "2gn"
+    "github": "2gn/artcraft-nix"
   },
   "apps": {
     "designcraft": {

@@ -68,16 +68,13 @@ nixpkgs. `nix profile install github:2gn/artcraft-nix` installs all of them.
 
 ## Where the files come from
 
-Each version lists three download sources, tried in order:
+Each version lists two download sources, tried in order:
 
 1. the upstream GitHub release
 2. this repo's release `mirror-<app>`
-3. the GitLab package registry of [2gn/artcraft-nix](https://gitlab.com/2gn/artcraft-nix)
 
-All of them serve byte-identical files, pinned by the sha256 that upstream
-published, so a mirror cannot substitute anything. If GitHub becomes
-unavailable, the flake is also mirrored to GitLab: use
-`gitlab:2gn/artcraft-nix`.
+Both serve byte-identical files, pinned by the sha256 that upstream
+published, so a mirror cannot substitute anything.
 
 Completely offline, from any copy of an AppImage with its original filename:
 
@@ -86,10 +83,6 @@ nix-store --add-fixed sha256 photocraft-0.3.0-linux-x86_64.AppImage
 ```
 
 Nix then finds it in the store and never downloads it.
-
-The source code is mirrored too, at `gitlab.com/2gn/<repo>-mirror`
-(e.g. [photocraft-mirror](https://gitlab.com/2gn/photocraft-mirror)). Pushes
-are never forced, so upstream deleting history does not erase the mirror.
 
 ## How it stays current
 
@@ -101,16 +94,11 @@ are never forced, so upstream deleting history does not erase the mirror.
    loads no library outside the set in [`package.nix`](package.nix)
 3. commits passing versions to [`versions.json`](versions.json) (failing ones are
    retried the next day and reported)
-4. fills any gaps in both binary mirrors and pushes the source mirrors
+4. fills any gaps in the binary mirror
 5. on Mondays, bumps nixpkgs, and keeps it only if every app still builds
 
 ### Maintainer notes
 
-- **GitLab token:** the `GITLAB_TOKEN` repo secret is a GitLab personal access
-  token (scopes `api`, `write_repository`) and expires yearly. GitLab emails
-  before it does. To renew it, create a new token and run
-  `gh secret set GITLAB_TOKEN -R 2gn/artcraft-nix`. Until then the
-  GitLab steps fail; the next run after renewal fills in whatever is missing.
 - **"references unknown libraries":** upstream started loading something new.
   Add the nixpkgs package to `runtimeDependencies` in `package.nix` and the
   library name to `KNOWN_LIBS` in `scripts/verify.py`.
@@ -123,4 +111,4 @@ are never forced, so upstream deleting history does not erase the mirror.
 
 The packaging in this repo is MIT ([LICENSE](LICENSE)). The ArtCraft apps are
 licensed MIT OR Apache-2.0 by their authors. Their license files are attached
-to every mirror release and GitLab package.
+to every mirror release.

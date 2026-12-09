@@ -49,7 +49,6 @@ stdenv.mkDerivation {
       urls = [
         "https://github.com/${info.repo}/releases/download/${release.tag}/${release.file}"
         "https://github.com/${mirrors.github}/releases/download/mirror-${app}/${release.file}"
-        "https://gitlab.com/api/v4/projects/${lib.escapeURL mirrors.gitlab}/packages/generic/${app}/${version}/${release.file}"
       ];
       inherit (release) hash;
     };
